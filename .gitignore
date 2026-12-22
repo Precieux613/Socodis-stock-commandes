@@ -1,0 +1,17 @@
+# Fichiers temporaires Python
+__pycache__/
+*.pyc
+
+# Environnement virtuel
+.venv/
+venv/
+
+# Informations confidentielles
+.env
+
+# Bases de données locales
+*.db
+*.sqlite3
+
+# Configuration VS Code
+.vscode/
