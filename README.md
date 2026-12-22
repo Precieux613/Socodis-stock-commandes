@@ -1,23 +1,23 @@
 # SOCODIS - Gestion des commandes et des stocks
 
-## PrÈsentation
-Application de gestion des produits, des commandes et des stocks de SOCODIS.
+## Pr√©sentation
+SOCODIS est une application de gestion des produits, des commandes et des stocks de l'entreprise SOCODIS.
 
-## Technologies
+## Technologies utilis√©es
 - Python 3.13
 - SQLite
-- Git
+- Git et GitHub
 - Visual Studio Code
 
-## FonctionnalitÈs prÈvues
+## Fonctionnalit√©s pr√©vues
 1. Gestion des produits.
 2. Enregistrement des ventes.
-3. Mise ‡ jour automatique des stocks.
+3. Mise √† jour automatique des stocks.
 4. Alertes de stock minimum.
-5. Consultation des commandes.
-6. RÈcapitulatif journalier des ventes.
+5. Consultation des commandes par magasin.
+6. R√©capitulatif journalier des ventes.
 
-## DÈveloppeur
+## D√©veloppeur
 NKIE MONGO Precieux
 
 ## Version
