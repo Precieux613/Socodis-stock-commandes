@@ -47,6 +47,7 @@ Les principaux utilisateurs du logiciel sont :
 - Les responsables des magasins : suivent les stocks de leurs magasins.
 - Le vendeur : enregistre les commandes et les ventes.
 - L'administrateur informatique : assure la gestion technique du logiciel.
+
 ## 4.5. Spécification détaillée des exigences
 
 ### Exigence EF01 : Enregistrer un produit
@@ -84,6 +85,7 @@ Les principaux utilisateurs du logiciel sont :
 
 - **Étant donné** que des ventes ont été enregistrées pendant la journée, **quand** le directeur consulte le récapitulatif, **alors** le logiciel affiche les ventes de cette journée.
 - **Étant donné** qu'aucune vente n'a été enregistrée pendant la journée, **quand** le directeur consulte le récapitulatif, **alors** le logiciel indique qu'aucune vente n'est disponible.
+
 ## 4.6. Contraintes techniques et exigences de qualité
 
 ### 4.6.1. Contraintes techniques
@@ -100,11 +102,14 @@ Le développement du logiciel SOCODIS respectera les contraintes suivantes :
 
 Le logiciel devra respecter les exigences suivantes :
 
-- **Facilité d'utilisation :** les menus et les fonctionnalités doivent être simples à comprendre.
-- **Fiabilité :** les données enregistrées doivent être conservées correctement.
-- **Sécurité :** les informations saisies doivent être vérifiées afin de limiter les erreurs.
-- **Compatibilité :** le logiciel doit fonctionner sur Windows 11.
+- **ENF01 – Facilité d'utilisation :** les menus et les fonctionnalités doivent être simples à comprendre.
+- **ENF02 – Conservation des données :** les données enregistrées doivent être conservées correctement dans la base de données SQLite.
+- **ENF03 – Vérification des données :** les informations saisies doivent être vérifiées afin de limiter les erreurs.
+- **ENF04 – Compatibilité :** le logiciel doit fonctionner sur Windows 11.
+- **ENF05 – Sécurité :** les informations doivent être protégées contre les accès non autorisés.
+- **ENF06 – Sauvegarde :** le logiciel doit permettre de sauvegarder les données afin d'éviter leur perte.
 - **Performance :** les opérations courantes doivent s'exécuter dans un délai raisonnable.
+
 ## 4.7. Règles de gestion
 
 Le logiciel SOCODIS devra respecter les règles suivantes :

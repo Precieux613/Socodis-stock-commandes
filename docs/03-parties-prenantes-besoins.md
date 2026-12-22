@@ -20,66 +20,46 @@ Ces parties prenantes permettront de mieux comprendre les besoins de l'entrepris
 
 ## 3.2. Première séance de recueil des besoins : entretien
 
-La première séance de recueil des besoins a été réalisée sous forme d'un entretien avec le client, représenté par l'enseignant.
+Une première séance d'entretien est prévue avec le client, représenté par l'enseignant, afin de mieux comprendre les besoins de SOCODIS.
 
-**Objectif :** comprendre les difficultés rencontrées par SOCODIS et connaître les attentes du client.
+**Objectif :** comprendre les difficultés rencontrées dans la gestion des produits, des commandes, des ventes et des stocks.
 
 **Technique utilisée :** entretien semi-directif.
 
-**Questions et réponses recueillies :**
+**Questions préparées :**
 
-**1. Comment les produits sont-ils actuellement enregistrés ?**
+1. Comment les produits sont-ils actuellement enregistrés ?
+2. Comment les stocks sont-ils suivis dans les trois magasins ?
+3. Comment les ventes et les commandes sont-elles enregistrées ?
+4. Comment détectez-vous les ruptures de stock ?
+5. Quelles sont les difficultés les plus fréquentes ?
+6. Quelles informations souhaitez-vous consulter dans le logiciel ?
+7. Quelles fonctionnalités sont les plus importantes pour vous ?
 
-Les produits sont enregistrés manuellement dans des cahiers ou des feuilles. On note leur nom, leur référence, leur prix et leur quantité disponible.
+**Résultat attendu :**
 
-**2. Comment les stocks sont-ils suivis dans les trois magasins ?**
-
-Chaque magasin suit ses stocks de son côté. Les responsables vérifient les quantités disponibles à l'aide de documents papier.
-
-**3. Comment les ventes et les commandes sont-elles enregistrées ?**
-
-Les ventes et les commandes sont notées manuellement dans des cahiers afin de garder une trace des opérations réalisées.
-
-**4. Comment détectez-vous les ruptures de stock ?**
-
-Les ruptures sont généralement détectées lorsque les employés constatent qu'un produit est presque épuisé ou qu'il n'est plus disponible.
-
-**5. Quelles sont les difficultés les plus fréquentes ?**
-
-Les principales difficultés sont les erreurs de saisie, les pertes de documents, le manque de suivi des stocks et les retards dans la détection des ruptures.
-
-**6. Quelles informations souhaitez-vous consulter dans le logiciel ?**
-
-Le client souhaite consulter les informations sur les produits, les quantités disponibles dans chaque magasin, les commandes, les ventes et les alertes de stock.
-
-**7. Quelles fonctionnalités sont les plus importantes pour vous ?**
-
-Les fonctionnalités les plus importantes sont la gestion des produits, le suivi des stocks dans les trois magasins, l'enregistrement des commandes et des ventes, la mise à jour automatique des stocks, les alertes de stock et le récapitulatif journalier des ventes.
-
-**Résultat de l'entretien :**
-
-L'entretien a permis de mieux comprendre les difficultés de SOCODIS et de confirmer les principales fonctionnalités attendues pour le futur logiciel.
+Les réponses du client permettront de confirmer les besoins de SOCODIS et de préciser les fonctionnalités attendues pour le futur logiciel.
 
 ## 3.3. Deuxième séance de recueil des besoins : observation
 
-La deuxième séance de recueil des besoins est consacrée à l'observation du fonctionnement de la gestion des stocks et des ventes chez SOCODIS.
+Une deuxième séance d'observation est prévue afin de comprendre le fonctionnement de la gestion des stocks et des ventes chez SOCODIS.
 
 **Objectif :** comprendre les méthodes utilisées pour gérer les produits, les commandes, les ventes et les stocks dans les trois magasins.
 
 **Technique utilisée :** observation directe.
 
-**Éléments observés :**
+**Éléments à observer :**
 
-1. **Enregistrement des produits :** les informations des produits sont notées manuellement dans des cahiers ou des feuilles.
-2. **Suivi des stocks :** les quantités disponibles sont suivies séparément dans chaque magasin.
-3. **Enregistrement des ventes :** les ventes sont notées manuellement afin de garder une trace des opérations.
-4. **Mise à jour des stocks :** les quantités sont vérifiées et mises à jour à partir des ventes réalisées.
-5. **Détection des ruptures :** les employés vérifient les quantités restantes pour repérer les produits presque épuisés.
-6. **Bilan journalier :** les ventes de la journée sont regroupées à partir des informations enregistrées.
+1. **Enregistrement des produits :** observer comment les informations des produits sont enregistrées.
+2. **Suivi des stocks :** observer comment les quantités disponibles sont suivies dans chaque magasin.
+3. **Enregistrement des ventes :** observer comment les ventes sont enregistrées.
+4. **Mise à jour des stocks :** observer comment les quantités sont actualisées après les ventes.
+5. **Détection des ruptures :** observer comment les employés repèrent les produits presque épuisés.
+6. **Bilan journalier :** observer comment les ventes de la journée sont regroupées.
 
-**Résultat de l'observation :**
+**Résultat attendu :**
 
-L'observation permet de relever les limites de la gestion manuelle, notamment les risques d'erreurs, les difficultés de suivi et les retards dans la détection des ruptures de stock. Elle confirme l'intérêt de mettre en place un logiciel centralisé pour faciliter la gestion des trois magasins.
+Cette observation permettra de mieux comprendre les méthodes de travail actuelles et de relever les difficultés qui devront être résolues par le logiciel SOCODIS.
 
 ## 3.4. Les exigences fonctionnelles
 
@@ -91,8 +71,8 @@ Les exigences fonctionnelles décrivent les actions que le logiciel SOCODIS doit
 | EF02 | Le logiciel doit permettre de modifier les informations d'un produit. |
 | EF03 | Le logiciel doit permettre de supprimer un produit. |
 | EF04 | Le logiciel doit permettre de consulter la liste des produits. |
-| EF05 | Le logiciel doit permettre d'associer un produit à un magasin. |
-| EF06 | Le logiciel doit enregistrer les quantités disponibles. |
+| EF05 | Le logiciel doit permettre d'associer chaque produit aux magasins concernés. |
+| EF06 | Le logiciel doit enregistrer et gérer séparément les quantités disponibles dans chaque magasin. |
 | EF07 | Le logiciel doit permettre d'enregistrer une commande. |
 | EF08 | Le logiciel doit permettre d'enregistrer une vente. |
 | EF09 | Le logiciel doit vérifier le stock disponible avant une vente. |
@@ -112,9 +92,12 @@ Les exigences non fonctionnelles décrivent les qualités et les conditions de f
 | ENF01 | Le logiciel doit être simple à utiliser et facile à comprendre. |
 | ENF02 | Les informations enregistrées doivent être conservées dans une base de données SQLite. |
 | ENF03 | Le logiciel doit vérifier les données saisies afin de limiter les erreurs. |
-| ENF04 | Le logiciel doit fonctionner sur un ordinateur équipé d'un système Windows. |
+| ENF04 | Le logiciel doit fonctionner sur un ordinateur équipé de Windows 11. |
+| ENF05 | Le logiciel doit protéger les informations contre les accès non autorisés. |
+| ENF06 | Le logiciel doit permettre de sauvegarder les données afin d'éviter leur perte. |
 
 Ces exigences serviront de référence pendant la conception, le développement et les tests du logiciel.
+
 ## 3.6. Les cas d'utilisation
 
 Les cas d'utilisation permettent de présenter les principales actions que les utilisateurs peuvent réaliser avec le logiciel SOCODIS.
@@ -141,22 +124,23 @@ Les cas d'utilisation permettent de présenter les principales actions que les u
 
 Si la quantité demandée est supérieure au stock disponible, le logiciel refuse la vente et affiche un message d'avertissement.
 
-### UC02 : Gérer les produits
+### UC02 : Gérer les produits et les stocks
 
 **Acteur principal :** Gestionnaire de stock.
 
-**Objectif :** enregistrer, modifier, supprimer et consulter les produits.
+**Objectif :** enregistrer, modifier, supprimer et consulter les produits ainsi que suivre les quantités disponibles dans chaque magasin.
 
 **Précondition :** le gestionnaire doit avoir accès au logiciel.
 
 **Scénario principal :**
 
 1. Le gestionnaire ouvre le logiciel.
-2. Il accède à la gestion des produits.
-3. Il choisit une action : ajouter, modifier, supprimer ou consulter.
-4. Il saisit ou sélectionne les informations nécessaires.
-5. Le logiciel vérifie les informations.
-6. Le logiciel enregistre les modifications et affiche le résultat.
+2. Il accède à la gestion des produits et des stocks.
+3. Il choisit une action : ajouter, modifier, supprimer ou consulter un produit.
+4. Il sélectionne le magasin concerné.
+5. Il saisit ou modifie les informations et les quantités disponibles.
+6. Le logiciel vérifie les informations.
+7. Le logiciel enregistre les modifications et affiche le résultat.
 
 **Scénario alternatif :**
 
@@ -187,13 +171,15 @@ Si les informations sont incomplètes ou incorrectes, le logiciel affiche un mes
 
 **Acteur principal :** Directeur général.
 
+**Acteur secondaire :** Responsable de magasin.
+
 **Objectif :** consulter les alertes de stock et le récapitulatif journalier des ventes.
 
-**Précondition :** le directeur doit avoir accès au logiciel.
+**Précondition :** l'utilisateur doit avoir accès au logiciel.
 
 **Scénario principal :**
 
-1. Le directeur ouvre le logiciel.
+1. L'utilisateur ouvre le logiciel.
 2. Il accède à la consultation des rapports.
 3. Il sélectionne le magasin concerné.
 4. Le logiciel affiche les produits ayant atteint leur seuil minimum.
@@ -202,10 +188,6 @@ Si les informations sont incomplètes ou incorrectes, le logiciel affiche un mes
 **Scénario alternatif :**
 
 Si aucune alerte ou vente n'est enregistrée, le logiciel affiche un message indiquant qu'aucune donnée n'est disponible.
-
-**US06 – Gestion des commandes**
-
-En tant que vendeur, je veux enregistrer et consulter les commandes afin de suivre les demandes des clients.
 
 ## 3.7. Les récits utilisateurs (User Stories)
 
@@ -230,6 +212,11 @@ En tant que vendeur, je veux que le logiciel vérifie les quantités disponibles
 **US05 – Alertes et récapitulatif**
 
 En tant que directeur, je veux consulter les alertes de stock et le récapitulatif journalier des ventes afin de mieux suivre les activités de l'entreprise.
+
+**US06 – Gestion des commandes**
+
+En tant que vendeur, je veux enregistrer et consulter les commandes afin de suivre les demandes des clients.
+
 ## 3.8. Matrice de traçabilité
 
 La matrice de traçabilité permet de relier les exigences aux cas d'utilisation, aux récits utilisateurs et aux tests prévus.
@@ -248,11 +235,15 @@ La matrice de traçabilité permet de relier les exigences aux cas d'utilisation
 | ENF02 | UC01 à UC04 | US01 à US06 | T17 |
 | ENF03 | UC01 à UC04 | US01 à US06 | T18 |
 | ENF04 | UC01 à UC04 | US01 à US06 | T19 |
+| ENF05 | UC01 à UC04 | US01 à US06 | T20 |
+| ENF06 | UC01 à UC04 | US01 à US06 | T21 |
 
 Les tests indiqués sont prévus pour la phase de vérification du logiciel. Ils seront réalisés pendant l'étape des tests.
 
 ## 3.9. Conclusion
 
-Cette étape a permis d'identifier les principales parties prenantes, de préparer le recueil des besoins et de définir les exigences fonctionnelles et non fonctionnelles du logiciel SOCODIS.
+Cette étape a permis d'identifier les principales parties prenantes du projet SOCODIS et de préparer le recueil des besoins.
 
-Les cas d'utilisation, les récits utilisateurs et la matrice de traçabilité serviront de base pour la rédaction du cahier des charges.
+Elle a également permis de définir les exigences fonctionnelles et non fonctionnelles, les cas d'utilisation et les récits utilisateurs.
+
+La matrice de traçabilité permettra de vérifier que chaque exigence sera prise en compte pendant le développement et les tests du logiciel.
