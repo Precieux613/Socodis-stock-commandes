@@ -72,6 +72,8 @@ class SocodisApp(ctk.CTk):
 
         self.show_page("Tableau de bord")
 
+    # ---------------- NAVIGATION ----------------
+
     def show_page(self, page):
 
         for widget in self.main_area.winfo_children():
@@ -106,6 +108,9 @@ class SocodisApp(ctk.CTk):
 
         elif page == "Produits":
             self.show_products()
+
+        elif page == "Stocks":
+            self.show_stocks()
 
         else:
             ctk.CTkLabel(
@@ -159,20 +164,22 @@ class SocodisApp(ctk.CTk):
         for widget in self.product_table.winfo_children():
             widget.destroy()
 
+        connection = get_connection()
+
         try:
-            with get_connection() as connection:
-                produits = connection.execute("""
-                    SELECT reference, nom, description,
-                           prix, seuil_minimum
-                    FROM produits
-                    ORDER BY nom
-                """).fetchall()
+            produits = connection.execute("""
+                SELECT reference, nom, description,
+                       prix, seuil_minimum
+                FROM produits
+                ORDER BY nom
+            """).fetchall()
 
         except Exception as erreur:
-            messagebox.showerror(
-                "Erreur", f"Impossible de charger les produits :\n{erreur}"
-            )
+            messagebox.showerror("Erreur", str(erreur))
             return
+
+        finally:
+            connection.close()
 
         headers = [
             "Référence", "Nom", "Description",
@@ -201,6 +208,7 @@ class SocodisApp(ctk.CTk):
         for ligne, produit in enumerate(produits, start=1):
 
             reference, nom, description, prix, seuil = produit
+
             valeurs = [
                 reference, nom, description or "",
                 f"{prix:,.0f}", seuil
@@ -217,6 +225,7 @@ class SocodisApp(ctk.CTk):
                     text_color="white",
                     anchor="w"
                 )
+
                 label.grid(
                     row=ligne, column=col,
                     padx=12, pady=12, sticky="w"
@@ -237,13 +246,13 @@ class SocodisApp(ctk.CTk):
         self.selected_reference = reference
 
         for ref, widgets in self.product_rows.items():
+
             color = "#3998FF" if ref == reference else "white"
 
             for widget in widgets:
                 widget.configure(text_color=color)
 
     def add_product(self):
-
         self.product_form("Ajouter un produit")
 
     def edit_product(self):
@@ -257,18 +266,18 @@ class SocodisApp(ctk.CTk):
             )
             return
 
-        try:
-            with get_connection() as connection:
-                produit = connection.execute("""
-                    SELECT reference, nom, description,
-                           prix, seuil_minimum
-                    FROM produits
-                    WHERE reference = ?
-                """, (reference,)).fetchone()
+        connection = get_connection()
 
-        except Exception as erreur:
-            messagebox.showerror("Erreur", str(erreur))
-            return
+        try:
+            produit = connection.execute("""
+                SELECT reference, nom, description,
+                       prix, seuil_minimum
+                FROM produits
+                WHERE reference = ?
+            """, (reference,)).fetchone()
+
+        finally:
+            connection.close()
 
         if produit:
             self.product_form("Modifier un produit", produit)
@@ -349,8 +358,9 @@ class SocodisApp(ctk.CTk):
                         "Le prix et le seuil doivent être positifs."
                     )
 
-                with get_connection() as connection:
+                connection = get_connection()
 
+                try:
                     if produit is None:
 
                         connection.execute("""
@@ -389,10 +399,20 @@ class SocodisApp(ctk.CTk):
                             nom, description, prix, seuil, reference
                         ))
 
+                    connection.commit()
+
+                except Exception:
+                    connection.rollback()
+                    raise
+
+                finally:
+                    connection.close()
+
                 messagebox.showinfo(
                     "SOCODIS",
                     "Produit enregistré avec succès."
                 )
+
                 fenetre.destroy()
                 self.refresh_products()
 
@@ -432,42 +452,44 @@ class SocodisApp(ctk.CTk):
         ):
             return
 
+        connection = get_connection()
+
         try:
-            with get_connection() as connection:
+            produit = connection.execute("""
+                SELECT id FROM produits WHERE reference = ?
+            """, (reference,)).fetchone()
 
-                produit = connection.execute("""
-                    SELECT id FROM produits WHERE reference = ?
-                """, (reference,)).fetchone()
-
-                if not produit:
-                    messagebox.showwarning(
-                        "Information", "Produit introuvable."
-                    )
-                    return
-
-                produit_id = produit[0]
-
-                ventes = connection.execute("""
-                    SELECT COUNT(*) FROM details_ventes
-                    WHERE produit_id = ?
-                """, (produit_id,)).fetchone()[0]
-
-                if ventes > 0:
-                    messagebox.showwarning(
-                        "Suppression impossible",
-                        "Ce produit possède un historique de ventes."
-                    )
-                    return
-
-                connection.execute(
-                    "DELETE FROM stocks WHERE produit_id = ?",
-                    (produit_id,)
+            if not produit:
+                messagebox.showwarning(
+                    "Information", "Produit introuvable."
                 )
+                return
 
-                connection.execute(
-                    "DELETE FROM produits WHERE id = ?",
-                    (produit_id,)
+            produit_id = produit[0]
+
+            ventes = connection.execute("""
+                SELECT COUNT(*) FROM details_ventes
+                WHERE produit_id = ?
+            """, (produit_id,)).fetchone()[0]
+
+            if ventes > 0:
+                messagebox.showwarning(
+                    "Suppression impossible",
+                    "Ce produit possède un historique de ventes."
                 )
+                return
+
+            connection.execute(
+                "DELETE FROM stocks WHERE produit_id = ?",
+                (produit_id,)
+            )
+
+            connection.execute(
+                "DELETE FROM produits WHERE id = ?",
+                (produit_id,)
+            )
+
+            connection.commit()
 
             self.selected_reference = None
             self.refresh_products()
@@ -477,9 +499,337 @@ class SocodisApp(ctk.CTk):
             )
 
         except Exception as erreur:
+            connection.rollback()
             messagebox.showerror(
                 "Erreur", f"Suppression impossible :\n{erreur}"
             )
+
+        finally:
+            connection.close()
+
+    # ---------------- STOCKS ----------------
+
+    def show_stocks(self):
+
+        connection = get_connection()
+
+        try:
+            magasins = connection.execute("""
+                SELECT id, nom FROM magasins ORDER BY nom
+            """).fetchall()
+
+        finally:
+            connection.close()
+
+        if not magasins:
+            ctk.CTkLabel(
+                self.main_area,
+                text="Aucun magasin enregistré.",
+                text_color="#FF6B6B"
+            ).pack(pady=30)
+            return
+
+        self.store_map = {
+            nom: magasin_id for magasin_id, nom in magasins
+        }
+
+        selection_frame = ctk.CTkFrame(
+            self.main_area, fg_color="transparent"
+        )
+        selection_frame.pack(fill="x", pady=10)
+
+        ctk.CTkLabel(
+            selection_frame,
+            text="Choisir un magasin :",
+            font=("Arial", 14, "bold"),
+            text_color="white"
+        ).pack(side="left", padx=5)
+
+        self.store_selector = ctk.CTkOptionMenu(
+            selection_frame,
+            values=list(self.store_map.keys()),
+            width=220,
+            height=38,
+            command=self.refresh_stocks
+        )
+        self.store_selector.pack(side="left", padx=10)
+        self.store_selector.set(list(self.store_map.keys())[0])
+
+        ctk.CTkButton(
+            selection_frame,
+            text="+ Approvisionner",
+            fg_color="#168B55",
+            hover_color="#116B40",
+            command=self.replenish_stock
+        ).pack(side="left", padx=15)
+
+        ctk.CTkButton(
+            selection_frame,
+            text="Actualiser",
+            fg_color="#2466B5",
+            hover_color="#194D8C",
+            command=self.refresh_stocks
+        ).pack(side="left", padx=5)
+
+        self.stock_table = ctk.CTkScrollableFrame(
+            self.main_area,
+            fg_color="#1B2940",
+            corner_radius=12
+        )
+        self.stock_table.pack(fill="both", expand=True, pady=15)
+
+        self.refresh_stocks()
+
+    def refresh_stocks(self, choice=None):
+
+        if not hasattr(self, "stock_table"):
+            return
+
+        for widget in self.stock_table.winfo_children():
+            widget.destroy()
+
+        magasin_nom = self.store_selector.get()
+        magasin_id = self.store_map.get(magasin_nom)
+
+        if magasin_id is None:
+            return
+
+        connection = get_connection()
+
+        try:
+            stocks = connection.execute("""
+                SELECT
+                    produits.reference,
+                    produits.nom,
+                    stocks.quantite,
+                    produits.seuil_minimum
+                FROM stocks
+                INNER JOIN produits
+                    ON stocks.produit_id = produits.id
+                WHERE stocks.magasin_id = ?
+                ORDER BY produits.nom
+            """, (magasin_id,)).fetchall()
+
+        except Exception as erreur:
+            messagebox.showerror("Erreur", str(erreur))
+            return
+
+        finally:
+            connection.close()
+
+        headers = [
+            "Référence",
+            "Produit",
+            "Quantité disponible",
+            "Seuil minimum",
+            "État"
+        ]
+
+        for col, titre in enumerate(headers):
+            ctk.CTkLabel(
+                self.stock_table,
+                text=titre,
+                font=("Arial", 13, "bold"),
+                text_color="#3998FF"
+            ).grid(
+                row=0, column=col,
+                padx=15, pady=15, sticky="w"
+            )
+
+        if not stocks:
+            ctk.CTkLabel(
+                self.stock_table,
+                text="Aucun stock enregistré.",
+                text_color="#AAB4C8"
+            ).grid(row=1, column=0, padx=15, pady=20)
+            return
+
+        for ligne, stock in enumerate(stocks, start=1):
+
+            reference, nom, quantite, seuil = stock
+
+            if quantite <= seuil:
+                etat = "STOCK FAIBLE"
+                couleur = "#FF6B6B"
+            else:
+                etat = "NORMAL"
+                couleur = "#36C98F"
+
+            valeurs = [
+                reference,
+                nom,
+                quantite,
+                seuil,
+                etat
+            ]
+
+            for col, valeur in enumerate(valeurs):
+
+                couleur_texte = (
+                    couleur if col == 4 else "white"
+                )
+
+                ctk.CTkLabel(
+                    self.stock_table,
+                    text=str(valeur),
+                    font=("Arial", 12, "bold" if col == 4 else "normal"),
+                    text_color=couleur_texte
+                ).grid(
+                    row=ligne, column=col,
+                    padx=15, pady=13, sticky="w"
+                )
+
+    def replenish_stock(self):
+
+        connection = get_connection()
+
+        try:
+            produits = connection.execute("""
+                SELECT id, reference, nom
+                FROM produits
+                ORDER BY nom
+            """).fetchall()
+
+        finally:
+            connection.close()
+
+        if not produits:
+            messagebox.showwarning(
+                "SOCODIS",
+                "Ajoutez d'abord un produit avant d'approvisionner."
+            )
+            return
+
+        fenetre = ctk.CTkToplevel(self)
+        fenetre.title("Approvisionner un stock")
+        fenetre.geometry("460x430")
+        fenetre.resizable(False, False)
+        fenetre.configure(fg_color="#171F30")
+        fenetre.transient(self)
+        fenetre.grab_set()
+
+        ctk.CTkLabel(
+            fenetre,
+            text="Approvisionner un stock",
+            font=("Arial", 22, "bold"),
+            text_color="#3998FF"
+        ).pack(pady=25)
+
+        ctk.CTkLabel(
+            fenetre,
+            text="Choisir le produit :",
+            text_color="#AAB4C8"
+        ).pack(anchor="w", padx=35)
+
+        produits_map = {
+            f"{reference} - {nom}": produit_id
+            for produit_id, reference, nom in produits
+        }
+
+        produit_menu = ctk.CTkOptionMenu(
+            fenetre,
+            values=list(produits_map.keys()),
+            width=390
+        )
+        produit_menu.pack(pady=10)
+
+        ctk.CTkLabel(
+            fenetre,
+            text="Choisir le magasin :",
+            text_color="#AAB4C8"
+        ).pack(anchor="w", padx=35)
+
+        magasin_menu = ctk.CTkOptionMenu(
+            fenetre,
+            values=list(self.store_map.keys()),
+            width=390
+        )
+        magasin_menu.pack(pady=10)
+        magasin_menu.set(self.store_selector.get())
+
+        ctk.CTkLabel(
+            fenetre,
+            text="Quantité à ajouter :",
+            text_color="#AAB4C8"
+        ).pack(anchor="w", padx=35)
+
+        quantite_entry = ctk.CTkEntry(
+            fenetre,
+            width=390,
+            height=40,
+            placeholder_text="Exemple : 50"
+        )
+        quantite_entry.pack(pady=10)
+
+        def enregistrer_approvisionnement():
+
+            try:
+                quantite = int(quantite_entry.get())
+
+                if quantite <= 0:
+                    raise ValueError(
+                        "La quantité doit être supérieure à zéro."
+                    )
+
+                produit_id = produits_map[produit_menu.get()]
+                magasin_id = self.store_map[magasin_menu.get()]
+
+                connection = get_connection()
+
+                try:
+                    stock = connection.execute("""
+                        SELECT id FROM stocks
+                        WHERE produit_id = ? AND magasin_id = ?
+                    """, (produit_id, magasin_id)).fetchone()
+
+                    if stock is None:
+                        raise ValueError(
+                            "Aucune ligne de stock trouvée pour ce produit dans ce magasin."
+                        )
+
+                    connection.execute("""
+                        UPDATE stocks
+                        SET quantite = quantite + ?
+                        WHERE produit_id = ? AND magasin_id = ?
+                    """, (quantite, produit_id, magasin_id))
+
+                    connection.commit()
+
+                except Exception:
+                    connection.rollback()
+                    raise
+
+                finally:
+                    connection.close()
+
+                messagebox.showinfo(
+                    "SOCODIS",
+                    "Approvisionnement effectué avec succès."
+                )
+
+                fenetre.destroy()
+
+                if magasin_menu.get() == self.store_selector.get():
+                    self.refresh_stocks()
+
+            except ValueError as erreur:
+                messagebox.showwarning("Vérification", str(erreur))
+
+            except Exception as erreur:
+                messagebox.showerror(
+                    "Erreur",
+                    f"Approvisionnement impossible :\n{erreur}"
+                )
+
+        ctk.CTkButton(
+            fenetre,
+            text="Enregistrer l'approvisionnement",
+            width=390,
+            height=42,
+            fg_color="#168B55",
+            hover_color="#116B40",
+            command=enregistrer_approvisionnement
+        ).pack(pady=25)
 
     # ---------------- TABLEAU DE BORD ----------------
 
